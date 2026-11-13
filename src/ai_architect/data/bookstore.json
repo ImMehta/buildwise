@@ -1,0 +1,36 @@
+{
+  "name": "Bookstore",
+  "summary": "A small shop that lists books and takes orders.",
+  "components": [
+    {
+      "name": "Storefront",
+      "layer": "client",
+      "responsibility": "Browse the catalog and place an order.",
+      "depends_on": ["Shop API"]
+    },
+    {
+      "name": "Shop API",
+      "layer": "application",
+      "responsibility": "Catalog, cart, and checkout.",
+      "depends_on": ["Catalog", "Orders", "Payments"]
+    },
+    {
+      "name": "Catalog",
+      "layer": "data",
+      "responsibility": "Book titles, prices, and stock.",
+      "depends_on": []
+    },
+    {
+      "name": "Orders",
+      "layer": "data",
+      "responsibility": "Placed orders and their status.",
+      "depends_on": []
+    },
+    {
+      "name": "Payments",
+      "layer": "external",
+      "responsibility": "Card charges handled by a payment provider.",
+      "depends_on": []
+    }
+  ]
+}

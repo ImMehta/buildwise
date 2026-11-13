@@ -1,0 +1,20 @@
+[project]
+name = "ai-architect"
+version = "0.1.0"
+description = "Sketch a software architecture and print it as a readable diagram."
+readme = "README.md"
+authors = [
+    { name = "Pushkar Singh Mehta", email = "pushkarsinghmehta@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3"]
+
+[project.scripts]
+ai-architect = "ai_architect.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
