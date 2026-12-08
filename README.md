@@ -1,12 +1,22 @@
-# AI Architect
+# Buildwise
 
-A small Python command-line tool that reads a JSON sketch of a system and prints the pieces grouped by layer, with the dependencies between them.
+Buildwise is a construction and interiors marketplace. Homeowners price a job from a city rate card, compare full-scope bids, and fund the work one stage at a time.
 
-## Run
+The homeowner app lives in `buildwise/`. See [buildwise/README.md](buildwise/README.md) for how to run it.
+
+```bash
+cd buildwise
+npm install
+npm run dev
+```
+
+The app serves at [http://127.0.0.1:43123](http://127.0.0.1:43123). The sign-in code is `482916` until SMS is connected.
+
+## Also in this repo
+
+`ai-architect` is a small Python command-line tool that reads a JSON sketch of a system and prints the pieces grouped by layer, with the dependencies between them.
 
 Requires Python 3.11 or newer.
-
-With [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv sync --extra dev
@@ -16,34 +26,6 @@ uv run ai-architect check examples/bookstore.json
 uv run pytest
 ```
 
-On Windows, from `D:\AI-Architect`, the same commands work in PowerShell. Without uv:
-
-```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install -e ".[dev]"
-.venv\Scripts\ai-architect demo
-.venv\Scripts\pytest
-```
-
-## Architecture file
-
-`examples/bookstore.json` is a complete sketch you can copy. Each component has a name, a layer, a one-line responsibility, and the names of the components it depends on.
-
-```json
-{
-  "name": "Bookstore",
-  "summary": "A small shop that lists books and takes orders.",
-  "components": [
-    {
-      "name": "Storefront",
-      "layer": "client",
-      "responsibility": "Browse the catalog and place an order.",
-      "depends_on": ["Shop API"]
-    }
-  ]
-}
-```
-
-Layers, from top to bottom: `client`, `edge`, `application`, `domain`, `data`, `external`.
+`examples/bookstore.json` is a complete sketch you can copy. Each component has a name, a layer, a one-line responsibility, and the names of the components it depends on. Layers, from top to bottom: `client`, `edge`, `application`, `domain`, `data`, `external`.
 
 `show` prints the diagram when the file is valid. `check` only reports whether names, layers, and dependencies hold together. Both commands exit with status 1 when the sketch has problems, and status 2 when the file cannot be read.
